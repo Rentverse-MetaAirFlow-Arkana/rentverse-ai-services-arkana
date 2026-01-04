@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: rentverse-ai-service
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m uvicorn rentverse.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: DEBUG
+        value: false
+      - key: LOG_LEVEL
+        value: INFO
+      - key: PYTHONPATH
+        value: /opt/render/project/src
+    healthCheckPath: /api/v1/health
